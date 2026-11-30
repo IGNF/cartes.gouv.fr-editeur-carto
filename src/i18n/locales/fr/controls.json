@@ -61,6 +61,7 @@
         "polygon": "Surface",
         "properties": "Propriétés",
         "popup": "Infobulle",
+        "popupAttributesInfo": "Pour ajouter des attributs, insérez-les entre des pourcentages dans votre texte (%attribut%).",
         "popupConfiguration": "Configuration de l'infobulle",
         "preview": "Aperçu",
         "previewTitle": "Prévisualisation",
@@ -130,7 +131,8 @@
             "NOT_IN": "Ne contient pas",
             "LIKE": "Comme",
             "NOT": "N'est pas"
-        }
+        },
+        "form": "Je donne mon avis"
     },
     "layout": {
         "closePanel": "Fermer le panneau",

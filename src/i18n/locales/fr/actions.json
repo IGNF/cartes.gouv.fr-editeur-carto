@@ -1,6 +1,7 @@
 {
     "connect": {
-        "beta": "bêta",
+        "beta": "beta",
+        "connect": "Connectez-vous avant de commencer",
         "tagline": "Créer, personnaliser, partager",
         "description": "Un service gratuit et libre pour transformer vos données en cartes personnalisées, annotées et faciles à partager.",
         "createMap": "Créer une carte",
@@ -100,7 +101,7 @@
         "duplicate": "Dupliquer le symbole",
         "edit": "Modifier le symbole",
         "editName": "Modifier le nom du symbole",
-        "empty": "Aucun symbole disponible.<br/>Commencez par ajouter un symbole.",
+        "empty": "Aucun symbole disponible. Commencez par ajouter un symbole.",
         "emptyForGeometry": "Aucun symbole disponible pour ce type de géométrie.",
         "lines": "Lignes",
         "name": "Nom du symbole",

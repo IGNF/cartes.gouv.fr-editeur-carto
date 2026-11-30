@@ -60,6 +60,7 @@
         "polygon": "Area",
         "properties": "Properties",
         "popup": "Popup",
+        "popupAttributesInfo": "To add attributes, enclose them in percent signs: %attribute%.",
         "popupConfiguration": "Popup settings",
         "preview": "Preview",
         "previewTitle": "Preview",
@@ -129,7 +130,8 @@
             "NOT_IN": "Does not contain",
             "LIKE": "Like",
             "NOT": "Is not"
-        }
+        },
+        "form": "Je donne mon avis"
     },
     "layout": {
         "closePanel": "Close panel",
