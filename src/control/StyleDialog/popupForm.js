@@ -52,6 +52,9 @@ class PopupForm extends FlatStyleForm {
      */
     _addCustomInputs(options) {
         const labels = options.labels ?? {};
+        this._addInfo({
+            text: labels.popupAttributesInfo ?? "Pour ajouter des attributs, insérez-les entre des pourcentages dans votre texte (%attribut%).",
+        });
         this._addInput({
             label: labels.title ?? "Titre",
             property: "popup-titre",
@@ -168,6 +171,21 @@ class PopupForm extends FlatStyleForm {
             }
         }
         return input;
+    }
+
+    /** Ajoute un message au formulaire.
+     * @param {Object} options Options du message.
+     * @param {string} options.text Texte du message.
+     * @param {'info'|'warning'|'error'|'valid'} [options.severity='info'] Niveau du message DSFR.
+     * @returns {HTMLParagraphElement} Message ajouté.
+     * @private
+     */
+    _addInfo({ text, severity = "info" }) {
+        const info = document.createElement("p");
+        info.className = `fr-message fr-message--${severity} popup-form__info`;
+        info.textContent = text;
+        this.element.appendChild(info);
+        return info;
     }
 
     /**
