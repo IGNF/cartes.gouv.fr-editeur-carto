@@ -295,6 +295,7 @@ class ConditionContainer extends BaseObject {
         attributeInput.className = "fr-input";
         attributeInput.type = "text";
         attributeInput.id = attributeId;
+        console.log("ATTRIBIT INPUT CREATED", attributeInput);
 
         // Lie une datalist à l'input
         options.datalistId && attributeInput.setAttribute("list-attr", options.datalistId);
@@ -400,7 +401,10 @@ class ConditionContainer extends BaseObject {
                     li.id = "combobox-" + listId + "-item-" + i;
                     li.textContent = value;
                     combobox.appendChild(li);
-                    li.addEventListener("pointerdown", () => (inputNode.value = value));
+                    li.addEventListener("pointerdown", () => {
+                        inputNode.value = value;
+                        inputNode.dispatchEvent(new Event("change"));
+                    });
                 });
                 currentValue = "";
                 inputNode.ariaExpanded = "true";
@@ -462,6 +466,7 @@ class ConditionContainer extends BaseObject {
                             inputNode.ariaExpanded = "true";
                         } else if (currentValue) {
                             inputNode.value = currentValue;
+                            inputNode.dispatchEvent(new Event("change"));
                             inputNode.dataset.activeOption = "";
                             inputNode.ariaExpanded = "false";
                         }
