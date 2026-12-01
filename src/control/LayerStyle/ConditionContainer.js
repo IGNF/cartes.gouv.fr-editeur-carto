@@ -295,7 +295,6 @@ class ConditionContainer extends BaseObject {
         attributeInput.className = "fr-input";
         attributeInput.type = "text";
         attributeInput.id = attributeId;
-        console.log("ATTRIBIT INPUT CREATED", attributeInput);
 
         // Lie une datalist à l'input
         options.datalistId && attributeInput.setAttribute("list-attr", options.datalistId);
