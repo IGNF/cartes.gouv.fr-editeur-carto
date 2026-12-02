@@ -3,6 +3,9 @@ name: Preview PR
 on:
     pull_request:
         types: [opened, reopened, synchronize, closed]
+        paths-ignore:
+            - "tests/**"
+            - "doc/**"
 
 jobs:
     preview:
@@ -11,7 +14,7 @@ jobs:
             contents: write
             pull-requests: write
         steps:
-            - name: Checkout
+            - name: Checkout 🛎️
               uses: actions/checkout@v4
 
             - name: Use nodejs
@@ -20,14 +23,14 @@ jobs:
               with:
                   node-version: "24.x"
 
-            - name: Install dependencies
+            - name: Install dependencies 🔧
               if: github.event.action != 'closed'
-              run: npm install
+              run: npm ci
             - name: Build
               if: github.event.action != 'closed'
               env:
                   BASE_URL: /cartes.gouv.fr-editeur-carto/pr-preview/pr-${{ github.event.number }}
-              run: "VITE_OIDC_USE_MOCK=true API_URL=${{ vars.API_URL }} npx vite build --mode demo"
+              run: "VITE_OIDC_USE_MOCK=true API_URL=${{ vars.API_URL }} npm run build-image -- --mode demo"
 
             - name: Deploy preview
               uses: rossjrw/pr-preview-action@v1
