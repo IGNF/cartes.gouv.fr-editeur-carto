@@ -114,7 +114,7 @@
     &.file-name > div {
         font-size: 0.875rem;
         &:not(:disabled) {
-            @include mix.button-state($text-color: var(--text-disabled-grey));
+            // @include mix.button-state($text-color: var(--text-disabled-grey));
         }
     }
 }
@@ -143,5 +143,11 @@
     }
     &:not(:disabled) {
         @include mix.button-state($text-color: var(--text-action-high-grey));
+    }
+
+    &:disabled {
+        --hover-tint: unset;
+        --active-tint: unset;
+        @include mix.button-state($text-color: var(--text-disabled-grey));
     }
 }
