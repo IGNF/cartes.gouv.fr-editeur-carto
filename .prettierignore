@@ -1,5 +1,0 @@
-# Ignore artifacts:
-docs/
-node_modules/
-tests/data/
-dist/
