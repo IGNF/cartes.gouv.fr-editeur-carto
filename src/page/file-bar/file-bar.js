@@ -170,27 +170,22 @@ let filebar = new Bar({
 });
 
 /**
- * Ferme le menu si le focus quitte la barre (navigation clavier)
+ * Ferme le menu si un élément extérieur reçoit le focus (navigation clavier)
+ * @param {FocusEvent} e Événement focusIn
  */
-const handleFocusOut = () => {
-    // setTimeout 0 pour laisser le navigateur mettre à jour document.activeElement
-    setTimeout(() => {
-        const focused = document.activeElement;
-        if (!btnBar.element.contains(focused) && !fileToggle.element.contains(focused)) {
-            fileToggle.setActive(false);
-            btnBar.element.removeEventListener("focusout", handleFocusOut);
-        }
-    }, 0);
+const handleFocusIn = (e) => {
+    if (!btnBar.element.contains(e.target) && !fileToggle.element.contains(e.target)) {
+        fileToggle.setActive(false);
+    }
 };
 
 /**
- * Ferme le menu si on clique en dehors (souris)
- * @param {MouseEvent} e Événement mouseDown
+ * Ferme le menu si on clique en dehors (souris, tactile ou stylet)
+ * @param {PointerEvent} e Événement pointerDown
  */
 const closeOnOutsideClick = (e) => {
     if (!btnBar.element.contains(e.target) && !fileToggle.element.contains(e.target)) {
         fileToggle.setActive(false);
-        document.removeEventListener("mousedown", closeOnOutsideClick);
     }
 };
 
@@ -199,13 +194,11 @@ fileToggle.on("change:active", (e) => {
     if (e.target.getActive()) {
         // Met le focus sur le premier élément
         openMapBtn.button_.focus();
-        // Clavier : focusout sur la barre
-        btnBar.element.addEventListener("focusout", handleFocusOut);
-        // Souris : mousedown sur le document
-        document.addEventListener("mousedown", closeOnOutsideClick);
+        document.addEventListener("focusin", handleFocusIn);
+        document.addEventListener("pointerdown", closeOnOutsideClick, true);
     } else {
-        btnBar.element.removeEventListener("focusout", handleFocusOut);
-        document.removeEventListener("mousedown", closeOnOutsideClick);
+        document.removeEventListener("focusin", handleFocusIn);
+        document.removeEventListener("pointerdown", closeOnOutsideClick, true);
     }
 });
 
