@@ -169,12 +169,18 @@ let filebar = new Bar({
     controls: [fileToggle, mapTitle],
 });
 
+let isPointerDownInside = false;
+
+const handlePointerEnd = () => {
+    isPointerDownInside = false;
+};
+
 /**
  * Ferme le menu si un élément extérieur reçoit le focus (navigation clavier)
  * @param {FocusEvent} e Événement focusIn
  */
 const handleFocusIn = (e) => {
-    if (!btnBar.element.contains(e.target) && !fileToggle.element.contains(e.target)) {
+    if (!isPointerDownInside && !btnBar.element.contains(e.target) && !fileToggle.element.contains(e.target)) {
         fileToggle.setActive(false);
     }
 };
@@ -184,7 +190,9 @@ const handleFocusIn = (e) => {
  * @param {PointerEvent} e Événement pointerDown
  */
 const closeOnOutsideClick = (e) => {
-    if (!btnBar.element.contains(e.target) && !fileToggle.element.contains(e.target)) {
+    // Un clic interne non focusable peut donner le focus à la carte.
+    isPointerDownInside = btnBar.element.contains(e.target) || fileToggle.element.contains(e.target);
+    if (!isPointerDownInside) {
         fileToggle.setActive(false);
     }
 };
@@ -196,9 +204,14 @@ fileToggle.on("change:active", (e) => {
         openMapBtn.button_.focus();
         document.addEventListener("focusin", handleFocusIn);
         document.addEventListener("pointerdown", closeOnOutsideClick, true);
+        document.addEventListener("pointerup", handlePointerEnd, true);
+        document.addEventListener("pointercancel", handlePointerEnd, true);
     } else {
+        isPointerDownInside = false;
         document.removeEventListener("focusin", handleFocusIn);
         document.removeEventListener("pointerdown", closeOnOutsideClick, true);
+        document.removeEventListener("pointerup", handlePointerEnd, true);
+        document.removeEventListener("pointercancel", handlePointerEnd, true);
     }
 });
 
