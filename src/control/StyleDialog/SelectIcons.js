@@ -211,6 +211,7 @@ class SelectIcons extends CustomSelectGrid {
         if (typeof label === "object") {
             // Icônes via une font
             option.ariaLabel = label.name;
+            option.title = label.name;
         }
         return option;
     }
