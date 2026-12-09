@@ -324,7 +324,7 @@ class SymbolLibAction extends Action {
 
         // Type de geometrie
         const fieldset = document.createElement("fieldset");
-        fieldset.className = "style-form__select-geom fr-fieldset";
+        fieldset.className = "style-form__select-geom fr-segmented";
         btns.appendChild(fieldset);
         const geomTypes = [
             { type: "all", key: "actions:symbolLib.all" },
@@ -335,7 +335,7 @@ class SymbolLibAction extends Action {
         const name = "symbol-lib-geomType-" + getUid();
         geomTypes.forEach((gt) => {
             const container = document.createElement("div");
-            container.className = "fr-fieldset__element";
+            container.className = "fr-segmented__element";
             fieldset.appendChild(container);
             const input = document.createElement("input");
             input.type = "radio";

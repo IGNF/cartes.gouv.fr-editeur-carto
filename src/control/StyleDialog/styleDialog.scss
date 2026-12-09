@@ -430,7 +430,7 @@
             }
 
             &:has(input:checked) {
-                background-color: var(--background-alt-blue-france);
+                background-color: var(--background-open-blue-france);
                 box-shadow: 0 0 0 1px currentColor;
             }
 
@@ -464,7 +464,6 @@
             }
             position: relative;
             padding-bottom: 1rem;
-            margin-bottom: -1rem;
 
             &::before {
                 content: "";
