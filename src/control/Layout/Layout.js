@@ -2,7 +2,7 @@ import Dialog from "geopf-extensions-openlayers/src/packages/Controls/Toggle/Dia
 import TabNav from "geopf-extensions-openlayers/src/packages/Controls/Toggle/TabNav.js";
 import legendTabNavItem from "./legend.js";
 import titleTabNavItem from "./title.js";
-import styleTabNavItem from "./style.js";
+// import styleTabNavItem from "./style.js";
 import "./layout.scss";
 
 /**
@@ -55,7 +55,9 @@ class Layout extends Dialog {
      */
     _initialize(options = {}) {
         if (!Array.isArray(options.items) || options.items.length === 0) {
-            options.items = [legendTabNavItem, titleTabNavItem, styleTabNavItem];
+            options.items = [legendTabNavItem, titleTabNavItem];
+            // Si ajout de l'onglet style
+            // options.items = [legendTabNavItem, titleTabNavItem, styleTabNavItem];
         }
 
         super._initialize(options);
