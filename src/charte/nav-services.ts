@@ -56,7 +56,6 @@ service.addMenu([
         label: i18next.t("charte:navigation.services.discover"),
         title: i18next.t("charte:navigation.services.discover"),
         href: "/decouvrir",
-        icon: "fr-icon-external-link-line fr-btn--icon-right",
         primary: true,
     },
 ]);

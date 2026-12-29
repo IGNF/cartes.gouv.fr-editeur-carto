@@ -89,7 +89,7 @@ account.addMenu([
 
         // Se connecte au clic
         [connect, mobileConnect].forEach((btn) =>
-            btn.addEventListener("click", () => {
+            btn?.addEventListener("click", () => {
                 oidc.login({
                     doesCurrentHrefRequiresAuth: false,
                     redirectUrl: import.meta.env.PROD ? redirectUri : import.meta.env.BASE_URL,

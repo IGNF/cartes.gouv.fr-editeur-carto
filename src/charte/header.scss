@@ -62,6 +62,8 @@ header.fr-header {
             @include mix.button-state($text-color: var(--text-inverted-blue-france), $background: var(--background-action-high-blue-france));
             --hover: var(--background-action-high-blue-france-hover);
             --active: var(--background-action-high-blue-france-active);
+
+            box-shadow: none;
         }
     }
 
