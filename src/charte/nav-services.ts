@@ -7,7 +7,7 @@ servicesLabel.textContent = i18next.t("charte:navigation.services.label");
 // Menu
 const service = charte.getHeaderMenu({
     action: "services",
-    html: '<i class="fr-mr-1w fr-ml-n0-5v ri-grid-fill"></i>' + servicesLabel.outerHTML,
+    html: '<i class="fr-mr-1w fr-ml-n0-5v ri-grid-fill" aria-hidden="true"></i>' + servicesLabel.outerHTML,
     text: i18next.t("charte:navigation.services.label"),
 });
 

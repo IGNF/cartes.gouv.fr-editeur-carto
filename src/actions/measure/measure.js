@@ -14,7 +14,7 @@ isochroneLabel.textContent = i18next.t("actions:measure.isochrone");
 // Interaction de mesure
 let distanceMeasure = new Toggle({
     className: "dsfr-btn",
-    html: '<i class="fr-mr-1w ri-1x ri-ruler-line"></i>' + distanceLabel.outerHTML,
+    html: '<i class="fr-mr-1w ri-1x ri-ruler-line" aria-hidden="true"></i>' + distanceLabel.outerHTML,
     classButton: "fr-btn fr-btn--tertiary fr-btn--icon-left ",
 });
 
@@ -26,7 +26,7 @@ let surfaceMeasure = new Toggle({
 
 let isochrone = new Toggle({
     className: "dsfr-btn",
-    html: '<i class="fr-mr-1w ri-1x ri-map-pin-5-line"></i>' + isochroneLabel.outerHTML,
+    html: '<i class="fr-mr-1w ri-1x ri-map-pin-5-line" aria-hidden="true"></i>' + isochroneLabel.outerHTML,
     classButton: "fr-btn fr-btn--tertiary fr-btn--icon-left ",
 });
 

@@ -31,6 +31,7 @@ class SymbolLibAction extends Action {
             if (!header.querySelector(".fr-icon-book-open-line")) {
                 const icon = document.createElement("span");
                 icon.className = "fr-icon fr-icon--sm fr-icon-book-open-line";
+                icon.ariaHidden = true;
                 header.insertBefore(icon, btn);
                 header.insertBefore(dlog.querySelector(".fr-modal__title"), btn);
             }

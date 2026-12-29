@@ -80,6 +80,7 @@ function copy(e) {
         // Change l'icône et le texte affiché
         const icon = document.createElement("span");
         icon.className = "fr-ml-1w ri-check-line";
+        icon.ariaHidden = true;
         button.replaceChildren(i18next.t("actions:share-map.copied") + " ", icon);
 
         // Remet le bouton à son état initial après 3 secondes
