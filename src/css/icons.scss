@@ -16,6 +16,12 @@
     mask-image: url("./icons/draggable-fill.svg");
 }
 
+.fr-icon-list-indefinite::before,
+.fr-icon-list-indefinite::after {
+    -webkit-mask-image: url("./icons/list-indefinite.svg");
+    mask-image: url("./icons/list-indefinite.svg");
+}
+
 .fr-icon-extract::before,
 .fr-icon-extract::after {
     -webkit-mask-image: url("./icons/extract.svg");

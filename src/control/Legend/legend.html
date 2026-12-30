@@ -1,18 +1,19 @@
-<fieldset class="fr-fieldset">
-    <div class="fr-fieldset__element">
+<fieldset class="fr-fieldset fr-px-0">
+    <div class="fr-fieldset__element fr-px-0">
         <div class="fr-toggle fr-toggle--left">
             <input
                 class="fr-toggle__input"
                 data-attr="visible"
                 type="checkbox"
                 id="layout-legend-toggle-ID"
-                aria-controls="layout-legend-title-fieldset-ID layout-legend-lineHeight-input-ID layout-legend-item-list-ID layout-legend-item-action-ID"
+                aria-controls="layout-legend-item-list-ID layout-legend-item-action-ID layout-legend-lineHeight-fieldset-ID"
             />
             <label class="fr-toggle__label fr-text--bold" for="layout-legend-toggle-ID" data-i18n="controls:legend.show"></label>
         </div>
     </div>
 </fieldset>
-<fieldset
+<div class="fr-text--xs fr-hint-text layout-legend-empty-state" data-i18n="controls:legend.emptyState"></div>
+<!-- <fieldset
     class="fr-fieldset"
     id="layout-legend-title-fieldset-ID"
     data-i18n-aria-label="controls:legend.title"
@@ -25,33 +26,42 @@
         </div>
     </div>
     <div class="fr-messages-group" aria-live="assertive" id="layout-legend-title-fieldset-messages-ID"></div>
+</fieldset> -->
+<fieldset class="fr-fieldset" id="layout-legend-item-action-ID">
+    <span class="fr-text--xs fr-hint-text" data-i18n="controls:layout.legendDefaultTitle"></span>
+    <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm fr-btns-group--icon-left">
+        <li>
+            <button
+                type="button"
+                class="add-item-btn fr-btn fr-icon-add-line fr-btn--secondary fr-m-0"
+                data-i18n-title="controls:legend.addSymbol"
+                data-i18n="controls:legend.addSymbol"
+            ></button>
+        </li>
+        <li>
+            <button
+                type="button"
+                class="add-title-btn fr-btn fr-icon-add-line fr-btn--secondary fr-m-0"
+                data-i18n-title="controls:legend.addSection"
+                data-i18n="controls:legend.addSection"
+            ></button>
+        </li>
+    </ul>
 </fieldset>
+
+<fieldset class="legend-item-list" id="layout-legend-item-list-ID"></fieldset>
+
 <fieldset
-    class="fr-fieldset"
+    class="fr-fieldset fr-mt-2v fr-p-0"
     id="layout-legend-lineHeight-fieldset-ID"
     data-i18n-aria-label="controls:legend.lineHeight"
     aria-describedby="layout-legend-lineHeight-fieldset-messages-ID"
 >
-    <div class="fr-fieldset__element">
+    <div class="fr-fieldset__element fr-p-0">
         <div class="fr-input-group">
             <label class="fr-label" for="layout-legend-lineHeight-input-ID" data-i18n="controls:legend.lineHeightLabel"></label>
             <input class="fr-input" data-attr="lineHeight" type="number" id="layout-legend-lineHeight-input-ID" />
         </div>
     </div>
     <div class="fr-messages-group" aria-live="assertive" id="layout-legend-title-lineHeight-messages-ID"></div>
-</fieldset>
-<fieldset class="legend-item-list" id="layout-legend-item-list-ID"></fieldset>
-<fieldset class="fr-fieldset" id="layout-legend-item-action-ID">
-    <button
-        type="button"
-        class="add-item-btn fr-btn fr-btn--sm fr-icon-add-line fr-btn--icon-left fr-btn--tertiary-no-outline"
-        data-i18n-title="controls:legend.addSymbol"
-        data-i18n="controls:legend.addSymbol"
-    ></button>
-    <button
-        type="button"
-        class="add-title-btn fr-btn fr-btn--sm fr-icon-add-line fr-btn--icon-left fr-btn--tertiary-no-outline"
-        data-i18n-title="controls:legend.addSection"
-        data-i18n="controls:legend.addSection"
-    ></button>
 </fieldset>
