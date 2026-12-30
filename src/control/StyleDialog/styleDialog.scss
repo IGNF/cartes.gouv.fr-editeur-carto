@@ -1,7 +1,9 @@
 @use "../../css/mixins.scss" as mix;
 
 .GPF-dialog[id^="layer-style-dialog"] {
-    min-width: 480px;
+    @include mix.respond-from("sm") {
+        min-width: 480px;
+    }
 }
 
 .GPF-dialog[id*="style-dialog"] {
@@ -386,67 +388,67 @@
     }
 
     .style-form__panel {
-        float: left;
         display: none;
         width: 100%;
-        margin-right: 1.5rem;
 
         canvas {
             margin: 0.5rem auto;
             display: block;
         }
-        @include mix.respond-from("md") {
-            width: 176px;
-        }
     }
     .style-form__select-geom {
-        display: flex;
-        flex-direction: row;
-        gap: 0.5rem;
+        container: geometry-selector / inline-size;
+        display: block;
         width: 100%;
-        flex-wrap: wrap;
+        min-width: 0;
         margin-bottom: -0.5rem !important;
         margin-left: 0;
         margin-right: 0;
         padding: 0 0 1rem;
 
-        .fr-fieldset__element {
-            display: flex;
-            flex: 0 0 auto;
-            padding: 0;
-            margin: 0.25rem 0;
-            gap: 0.25rem;
+        .fr-segmented__elements {
+            width: 100%;
         }
 
-        .fr-radio-group {
-            border: 1px solid var(--border-default-grey);
-            border-radius: 4px;
-            padding: 0.5rem 0.19rem;
-            text-align: center;
-            color: var(--text-action-high-blue-france);
-
-            &:hover {
-                background-color: var(--background-default-grey-hover);
-            }
-
-            &:has(input:checked) {
-                background-color: var(--background-open-blue-france);
-                box-shadow: 0 0 0 1px currentColor;
-            }
+        .fr-segmented__element {
+            flex: 1 1 auto;
+            min-width: 0;
 
             label {
-                width: 0;
-                color: currentColor;
-                overflow: hidden;
-                background-image: none !important;
-                padding-left: 3rem;
+                justify-content: center;
+            }
 
-                &:before {
-                    top: unset;
-                    margin-left: -3rem;
-                    width: 3rem;
-                    text-align: center;
-                }
+            label::before {
+                margin: 0;
+            }
+
+            label span {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+                white-space: nowrap;
+            }
+        }
+    }
+
+    // @container permet de gérer l'affichage selon la largeur du conteneur, pas de l'écran
+    // utile dans notre cas (car taille ne dépend pas de l'écran)
+    @container geometry-selector (min-width: 18rem) {
+        .style-form__select-geom {
+            .fr-segmented__element label::before {
+                margin-left: -0.125rem;
+                margin-right: 0.5rem;
+            }
+
+            .fr-segmented__element label span {
+                position: static;
+                width: auto;
+                height: auto;
+                overflow: visible;
+                clip-path: none;
+                white-space: inherit;
             }
         }
     }
@@ -458,20 +460,43 @@
 
         .style-form__select-geom,
         .style-form {
-            @include mix.respond-from("md") {
-                width: calc(100% - 200px - 1.5rem);
-                /* max-width: fit-content; */
-            }
-            position: relative;
             padding-bottom: 1rem;
+        }
 
-            &::before {
-                content: "";
-                position: absolute;
-                top: -2rem;
-                bottom: 0;
-                left: -0.75rem;
-                border-left: 1px solid var(--border-default-grey);
+        @include mix.respond-from("sm") {
+            display: grid;
+            grid-template-columns: calc(176px + 0.75rem) minmax(0, 1fr);
+            column-gap: 0.75rem;
+
+            > * {
+                grid-column: 1 / -1;
+            }
+
+            > .style-form__panel {
+                grid-column: 1;
+                grid-row: 2 / 4;
+                width: auto;
+                padding-right: 0.75rem;
+                border-right: 1px solid var(--border-default-grey);
+            }
+
+            > .style-form__select-geom,
+            > .style-form {
+                grid-column: 2;
+                min-width: 0;
+            }
+
+            > .style-form__select-geom {
+                grid-row: 2;
+            }
+
+            > .style-form {
+                grid-row: 3;
+            }
+
+            > .style-form__select-geom > legend.fr-hint-text::before,
+            > .style-form > span.fr-hint-text::before {
+                right: 0;
             }
         }
     }
@@ -517,8 +542,4 @@
 }
 .fr-nav.fr-tabnav {
     margin-bottom: 0;
-}
-
-.fr-icon-book-open-line:before {
-    mask-image: url("data:image/svg+xml,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M8.66683%2014V15.3333H7.3335V14H2.00016C1.63198%2014%201.3335%2013.7015%201.3335%2013.3333V2.66667C1.3335%202.29848%201.63198%202%202.00016%202H6.00016C6.79663%202%207.51156%202.34917%208.00016%202.90279C8.48876%202.34917%209.2037%202%2010.0002%202H14.0002C14.3684%202%2014.6668%202.29848%2014.6668%202.66667V13.3333C14.6668%2013.7015%2014.3684%2014%2014.0002%2014H8.66683ZM13.3335%2012.6667V3.33333H10.0002C9.26376%203.33333%208.66683%203.93029%208.66683%204.66667V12.6667H13.3335ZM7.3335%2012.6667V4.66667C7.3335%203.93029%206.73656%203.33333%206.00016%203.33333H2.66683V12.6667H7.3335Z%22%20fill%3D%22%23000091%22%2F%3E%0A%3C%2Fsvg%3E%0A");
 }

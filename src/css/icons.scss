@@ -27,3 +27,9 @@
     -webkit-mask-image: url("./icons/extract.svg");
     mask-image: url("./icons/extract.svg");
 }
+
+.fr-icon-book-open-line::before,
+.fr-icon-book-open-line::after {
+    -webkit-mask-image: url("./icons/book-open-line.svg");
+    mask-image: url("./icons/book-open-line.svg");
+}

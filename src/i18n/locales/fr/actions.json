@@ -94,7 +94,7 @@
         "title": "Partager"
     },
     "symbolLib": {
-        "add": "Créer",
+        "add": "Ajouter",
         "all": "Tous",
         "cancelEdit": "Annuler la modification",
         "delete": "Supprimer le symbole",
@@ -103,6 +103,7 @@
         "editName": "Modifier le nom du symbole",
         "empty": "Aucun symbole disponible. Commencez par ajouter un symbole.",
         "emptyForGeometry": "Aucun symbole disponible pour ce type de géométrie.",
+        "filterByGeometry": "Filtrer les symboles par type de géométrie",
         "lines": "Lignes",
         "name": "Nom du symbole",
         "points": "Points",

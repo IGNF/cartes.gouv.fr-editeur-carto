@@ -102,6 +102,7 @@
         "editName": "Edit symbol name",
         "empty": "No symbols available",
         "emptyForGeometry": "No symbols available for this geometry type",
+        "filterByGeometry": "Filter symbols by geometry type",
         "lines": "Lines",
         "name": "Symbol name",
         "points": "Points",

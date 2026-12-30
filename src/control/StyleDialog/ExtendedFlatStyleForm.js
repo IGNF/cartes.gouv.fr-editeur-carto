@@ -337,7 +337,7 @@ class ExtendedFlatStyleForm extends FlatStyleForm {
         btnContainer.appendChild(popupContainer);
         // Création du bouton
         const btn = document.createElement("button");
-        btn.className = (options.icon || "") + " fr-btn fr-btn--sm gpf-btn--tertiary fr-btn--tertiary-no-outline";
+        btn.className = (options.icon || "") + " fr-btn fr-btn--sm fr-btn--tertiary-no-outline";
         btn.type = "button";
         btn.setAttribute("aria-label", options.title || "");
         btn.id = "style-popup-btn-" + getUid();
@@ -650,19 +650,17 @@ class ExtendedFlatStyleForm extends FlatStyleForm {
      */
     _addSelectGeomType(type) {
         const selectGroup = (this.selectGeomType = document.createElement("fieldset"));
-        selectGroup.className = "style-form__select-geom fr-fieldset";
+        selectGroup.className = "style-form__select-geom fr-segmented";
 
         const label = document.createElement("legend");
-        label.className = "fr-hint-text fr-fieldset__legend--regular fr-fieldset__legend";
+        label.className = "fr-hint-text fr-segmented__legend";
         label.textContent = this.labels.symbolization ?? "Symbolisation";
         selectGroup.append(label);
 
-        /*    
-    const select = document.createElement("select");
-    select.className = "fr-select";
-    select.id = "select-geom-type";
-    select.name = "select-geom-type";
-*/
+        const segments = document.createElement("div");
+        segments.className = "fr-segmented__elements";
+        selectGroup.appendChild(segments);
+
         // Transforme le type en option valable
         let mappedType;
         switch (type) {
@@ -692,12 +690,8 @@ class ExtendedFlatStyleForm extends FlatStyleForm {
         const radioName = "geom-type-" + getUid();
         geomTypes.forEach((geom, i) => {
             const fieldElt = document.createElement("div");
-            fieldElt.className = "fr-fieldset__element";
-            selectGroup.appendChild(fieldElt);
-
-            const radio = document.createElement("div");
-            radio.className = "fr-radio-group";
-            fieldElt.appendChild(radio);
+            fieldElt.className = "fr-segmented__element";
+            segments.appendChild(fieldElt);
             // radio
             const option = document.createElement("input");
             option.type = "radio";
@@ -707,8 +701,8 @@ class ExtendedFlatStyleForm extends FlatStyleForm {
             if ((mappedType || "Point") === geom.value) {
                 option.checked = true;
             }
-            radio.appendChild(option);
-            radio.addEventListener("change", (evt) => {
+            fieldElt.appendChild(option);
+            option.addEventListener("change", (evt) => {
                 this.setGeom(evt.target.value);
                 this.updatePreview();
             });
@@ -716,15 +710,12 @@ class ExtendedFlatStyleForm extends FlatStyleForm {
             const label = document.createElement("label");
             label.className = "fr-label " + geom.icon;
             label.htmlFor = option.id;
-            label.textContent = geom.text;
-            radio.appendChild(label);
+            label.title = geom.text;
+            const text = document.createElement("span");
+            text.textContent = geom.text;
+            label.appendChild(text);
+            fieldElt.appendChild(label);
         });
-        /*
-    select.addEventListener("change", evt => {
-      this.setGeom(evt.target.value);
-      this.updatePreview();
-    });
-*/
         return selectGroup;
     }
 

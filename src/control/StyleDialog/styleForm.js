@@ -34,7 +34,7 @@ class StyleForm extends ExtendedFlatStyleForm {
         //
         if (this.isSelectGeomTypeShown()) {
             // Modifie l'option sélectionné seulement si on affiche le sélecteur
-            const select = this.selectGeomType.querySelectorAll('input[type="radio"');
+            const select = this.selectGeomType.querySelectorAll('input[type="radio"]');
             select.forEach((input) => {
                 input.checked = this.getGeom().includes(input.value);
             });
