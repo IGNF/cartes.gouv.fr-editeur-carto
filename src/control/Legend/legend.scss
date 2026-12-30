@@ -15,9 +15,46 @@
 
     [id^="layout-legend-item-action-"] {
         display: flex;
-        justify-content: flex-end;
-        padding: 0.75rem;
-        background-color: var(--background-default-grey);
+        justify-content: space-between;
+        padding: 0;
+
+        .fr-btns-group {
+            gap: 0.5rem;
+        }
+    }
+
+    .layout-legend-empty-state {
+        font-style: italic;
+        display: none;
+    }
+
+    &:has(.legend-item-list:empty) {
+        // Mention ajouter couche
+        .layout-legend-empty-state {
+            display: block;
+        }
+
+        // Si vide, pas d'affichage du titre
+        [id^="layout-legend-item-action"] {
+            justify-content: center;
+
+            .fr-btns-group {
+                width: 100%;
+                li {
+                    flex: 1 1 0;
+                    min-width: 0;
+                }
+            }
+
+            button {
+                width: 100%;
+                flex: 1 1 0;
+                min-width: 0;
+            }
+            span {
+                display: none;
+            }
+        }
     }
 
     .legend-item-list {
@@ -28,6 +65,11 @@
         gap: 0.5rem;
         padding: 1rem;
         border: 0;
+
+        // N'affiche rien si vide
+        &:empty {
+            padding: 0;
+        }
 
         .legend-title,
         .legend-item {
@@ -94,8 +136,22 @@
 .ol-control.legendBt {
     filter: drop-shadow(var(--raised-shadow));
     background-color: var(--background-raised-grey);
+
+    // Modifie l'icône et fait ressembler à un bouton dsfr
     button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         outline: unset;
+
+        &::before {
+            content: "";
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: currentColor;
+            -webkit-mask: url("../../css/icons/list-indefinite.svg") center / contain no-repeat;
+            mask: url("../../css/icons/list-indefinite.svg") center / contain no-repeat;
+        }
     }
 }
 .ol-viewport.ol-ready .ol-control.ol-legend {

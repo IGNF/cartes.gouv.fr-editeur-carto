@@ -11,7 +11,8 @@ import carte from "../../carte.js";
 import "./legend.scss";
 import html from "./legend.html?raw";
 import itemHtml from "./legend-item.html?raw";
-import { translateHtml } from "../../i18n/translateHtml";
+import { translateHtml } from "../../i18n/translateHtml.js";
+import i18next from "../../i18n/i18n.js";
 
 /**
  * @classdesc
@@ -20,12 +21,14 @@ import { translateHtml } from "../../i18n/translateHtml";
 class LegendContainer extends BaseObject {
     /**
      * @param {Object} options
+     * @param {import("mcutils/StoryMap.js").default} options.story storymap
      * @param {Object<string, string>} [options.labels] Libellés personnalisés.
      */
     constructor(options = {}) {
         super(options);
         this._story = options.story;
 
+        /** @type {HTMLFormElement} */
         this.content = element.create("form", {
             className: "legend",
             html: translateHtml(html).replace(/-ID/g, "-" + getUid()),
@@ -39,16 +42,18 @@ class LegendContainer extends BaseObject {
         this.getItem("visible").addEventListener("change", (e) => {
             this.showLegend(e.target.checked);
         });
-        this.getItem("title").addEventListener("input", (e) => {
-            const legend = this._story.getCarte().getControl("legend").getLegend();
-            legend.setTitle(e.target.value);
-        });
+
+        /** @type {import("ol-ext/legend/Legend.js").default} */
+        const legend = this._story.getCarte().getControl("legend").getLegend();
+        // Pour l'instant, pas de modification du titre (titre par défaut)
+        legend.setTitle(i18next.t("controls:layout.legendDefaultTitle"));
+
         this.getItem("lineHeight").addEventListener("input", (e) => {
-            const legend = this._story.getCarte().getControl("legend").getLegend();
             legend.set("lineHeight", parseInt(e.target.value));
             e.preventDefault();
         });
 
+        /** @type {HTMLFieldSetElement} */
         this._legendList = this.content.querySelector(".legend-item-list");
         this._sortable = Sortable.create(this._legendList, {
             handle: ".drag-btn",
@@ -71,7 +76,7 @@ class LegendContainer extends BaseObject {
         this.content.querySelector(".add-item-btn").addEventListener("click", () => {
             symbolLibAction.open(styleLibDialog, {
                 onSelect: (symbol) => {
-                    const legend = carte.getControl("legend").getLegend();
+                    // const legend = carte.getControl("legend").getLegend();
                     legend.addItem(
                         new legendItem({
                             title: symbol.get("name") || "",
@@ -84,7 +89,7 @@ class LegendContainer extends BaseObject {
         });
         // Add legend title
         this.content.querySelector(".add-title-btn").addEventListener("click", (e) => {
-            const legend = carte.getControl("legend").getLegend();
+            // const legend = carte.getControl("legend").getLegend();
             legend.addItem({ title: options.labels?.sectionTitle ?? "Titre de la section" });
             this.refreshList();
             e.preventDefault();
@@ -119,6 +124,7 @@ class LegendContainer extends BaseObject {
         });
         showControls.forEach((el) => {
             el.disabled = !show;
+            el.classList?.toggle("fr-disabled", !show);
         });
     }
 
@@ -135,12 +141,21 @@ class LegendContainer extends BaseObject {
     /** Refresh the legend list
      */
     refreshList() {
+        /** @type {import("ol-ext/legend/Legend.js").default} */
         const legend = carte.getControl("legend").getLegend();
-        this.getItem("title").value = legend.getTitle() || "";
+        // this.getItem("title").value = legend.getTitle() || "";
         this.getItem("lineHeight").value = legend.get("lineHeight") || "";
 
         this._legendList.innerHTML = "";
-        legend.getItems().forEach((item, i) => {
+
+        // Affiche les boutons en tertiaire / secondaire si pas d'item
+        const buttons = this.content.querySelectorAll(".add-item-btn, .add-title-btn");
+        buttons.forEach((btn) => {
+            btn.classList.toggle("fr-btn--secondary", !legend.getItems().getLength());
+            btn.classList.toggle("fr-btn--tertiary-no-outline", !!legend.getItems().getLength());
+        });
+
+        legend.getItems().forEach((/** @type {import("ol-ext/legend/Item.js").default} */ item, i) => {
             const prop = item.getProperties();
             const elt = element.create("div", {
                 className: "legend-item" + (prop.feature ? "" : " legend-title"),

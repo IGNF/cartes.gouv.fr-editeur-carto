@@ -67,7 +67,7 @@ import Collection from "ol/Collection.js";
  */
 function normalizeImageOptions(options = {}, defaultSmall = true) {
     // Les valeurs par défaut dépendent du mode d'affichage (small / large).
-    const defaultSize = options.small === true ? [48, 48] : [80, 80];
+    const defaultSize = options.small === true ? [36, 36] : [80, 80];
     const defaultMargin = options.small === true ? 8 : 4;
     const normalizedSize = Array.isArray(options.size) && options.size.length === 2 ? options.size : defaultSize;
     const normalizedMargin = Number.isFinite(options.margin) ? options.margin : defaultMargin;

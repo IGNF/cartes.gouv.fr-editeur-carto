@@ -8,7 +8,7 @@ dialog.GPF-dialog.layout-dialog {
     height: 20rem;
 
     .GPF-tabnav {
-        margin: 0.75rem 0;
+        margin: 0;
     }
 
     @include mix.respond-from("sm") {
@@ -63,7 +63,8 @@ dialog.GPF-dialog.layout-dialog {
             justify-content: space-between;
 
             > li {
-                flex: 1 0 auto;
+                flex: 1 1 0;
+                min-width: 0;
 
                 button {
                     width: 100%;
@@ -74,6 +75,10 @@ dialog.GPF-dialog.layout-dialog {
     }
 
     > .GPF-dialog__content {
-        padding: 0.75rem 1.5rem 1.5rem;
+        padding: 0.75rem 0;
+
+        .fr-tabnav__panel {
+            padding: 0 0.75rem;
+        }
     }
 }

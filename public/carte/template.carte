@@ -20,7 +20,7 @@
   }
  },
  "legende": {
-  "legendtitle": "",
+  "legendtitle": "Légende",
   "lineHeight": 30,
   "legendWidth": 300,
   "legendParam": {

@@ -31,6 +31,7 @@ class SymbolLibAction extends Action {
             if (!header.querySelector(".fr-icon-book-open-line")) {
                 const icon = document.createElement("span");
                 icon.className = "fr-icon fr-icon--sm fr-icon-book-open-line";
+                icon.ariaHidden = true;
                 header.insertBefore(icon, btn);
                 header.insertBefore(dlog.querySelector(".fr-modal__title"), btn);
             }
@@ -324,7 +325,14 @@ class SymbolLibAction extends Action {
 
         // Type de geometrie
         const fieldset = document.createElement("fieldset");
-        fieldset.className = "style-form__select-geom fr-segmented";
+        fieldset.className = "fr-segmented fr-segmented--sm fr-segmented--no-legend";
+        const legend = document.createElement("legend");
+        legend.className = "fr-segmented__legend";
+        legend.textContent = i18next.t("actions:symbolLib.filterByGeometry");
+        fieldset.appendChild(legend);
+        const segments = document.createElement("div");
+        segments.className = "fr-segmented__elements";
+        fieldset.appendChild(segments);
         btns.appendChild(fieldset);
         const geomTypes = [
             { type: "all", key: "actions:symbolLib.all" },
@@ -336,7 +344,7 @@ class SymbolLibAction extends Action {
         geomTypes.forEach((gt) => {
             const container = document.createElement("div");
             container.className = "fr-segmented__element";
-            fieldset.appendChild(container);
+            segments.appendChild(container);
             const input = document.createElement("input");
             input.type = "radio";
             input.name = name;
@@ -344,7 +352,11 @@ class SymbolLibAction extends Action {
             input.id = name + "-" + gt.type;
             input.value = gt.type;
             input.addEventListener("change", () => {
+                const hadFocus = document.activeElement === input;
                 this.setSymbols(input.value);
+                if (hadFocus) {
+                    modal.getDialogContent().querySelector(".fr-segmented__element input:checked").focus();
+                }
             });
             container.appendChild(input);
             const label = document.createElement("label");

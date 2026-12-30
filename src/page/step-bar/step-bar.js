@@ -36,7 +36,7 @@ const layoutLabel = document.createElement("span");
 layoutLabel.textContent = i18next.t("pages:steps.layout");
 
 let createmap = new Toggle({
-    html: '<i class="ri-pencil-line"></i>' + creationLabel.outerHTML,
+    html: '<i class="ri-pencil-line" aria-hidden="true"></i>' + creationLabel.outerHTML,
     active: true,
     className: "action-button",
     classButton: "fr-btn fr-btn--tertiary-no-outline",
@@ -53,7 +53,7 @@ let createmap = new Toggle({
 let currentToggle = createmap;
 
 let storymap = new Toggle({
-    html: '<i class="ri-collage-line"></i>' + layoutLabel.outerHTML,
+    html: '<i class="ri-collage-line" aria-hidden="true"></i>' + layoutLabel.outerHTML,
     className: "action-button",
     // autoActivate: true,
     classButton: "fr-btn fr-btn--tertiary-no-outline",
